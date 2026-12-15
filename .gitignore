@@ -1,0 +1,8 @@
+# environnement python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# données (trop lourdes, voir le README pour les récupérer)
+data/

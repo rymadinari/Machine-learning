@@ -1,0 +1,8 @@
+contrôle,résultat,décision,justification
+valeurs manquantes,"2 titres manquants, 0 content manquant",remplacer le titre manquant par une chaîne vide,"seulement 2 lignes, le content est rempli donc l'avis reste utilisable"
+doublons exacts,0 doublon,rien à supprimer,pas de doublon donc pas de risque d'avoir le même avis en train et en test
+"labels hors {0,1}",0 label invalide,garder la cible telle quelle,toutes les valeurs sont bien 0 ou 1
+équilibre des classes,"{0: 15000, 1: 15000}","split stratifié, accuracy utilisable",50/50 par construction de l'échantillon
+avis très courts (< 10 mots),7 avis,on les garde,très peu nombreux et le titre rajoute de l'info
+longueur moyenne par classe,"{0: 420.0, 1: 390.0} caractères",la longueur ne sera pas une variable principale,les deux classes ont des longueurs proches
+mots vides (stop words),'not' est dans ENGLISH_STOP_WORDS (voir 1.3.c),ne pas supprimer les mots vides,"on perdrait les négations, qui changent le sens de l'avis"
