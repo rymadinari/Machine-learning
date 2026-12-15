@@ -17,3 +17,19 @@ Groupe : **Ryma Dinari**, **Amani Layouni**, **Karam Dhifi**
 | C1.2 (bonus) | Imputation simulée | Ryma Dinari |
 | A1.1 (avancé) | Rapport qualité automatisé | Ryma Dinari |
 | A1.2 (avancé) | Les négations (bigrammes "not ...", effet de min_df) | Amani Layouni |
+
+
+## Jour 2 – Entraîner, comparer et choisir des algorithmes
+
+| Étapes | Contenu | Qui |
+|---|---|---|
+| 2.1.a à 2.1.d | Protocole, fonction `evaluer`, référence naïve, choix de la métrique | Karam Dhifi |
+| 2.2.a à 2.2.c | Naive Bayes, régression logistique, SVM linéaire, lecture du tableau | Karam Dhifi |
+| 2.3.a à 2.3.c | Export du tableau comparatif, courbe de complexité, diagnostic sous/surapprentissage | Karam Dhifi |
+| 2.4.a à 2.4.f | Segmentation : TF-IDF + SVD, choix de k, profils, noms et actions, comparaison avec Ward, `segments.csv` | Amani Layouni |
+| 2.5.a et 2.5.b | Interprétation des coefficients, justification du modèle retenu | Ryma Dinari |
+| Questions de recul | Rédaction des 5 réponses | les trois ensemble |
+| C2.1 (bonus) | Analyse des 15 erreurs les plus confiantes | Ryma Dinari |
+| C2.2 (bonus) | ComplementNB | Ryma Dinari |
+| A2.1 (avancé) | N-grammes de caractères | Karam Dhifi |
+| A2.2 (avancé) | Stabilité des segments (ARI) | Amani Layouni |
