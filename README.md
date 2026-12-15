@@ -24,6 +24,12 @@ Machine-learning/
     └── outputs/J1/
         ├── tableau_qualite.csv
         └── dataset_clean.csv
+└── Jour2/
+    ├── TP_J2_B.ipynb         cahier du jour 2 (exécuté)
+    ├── data/processed/       mêmes données (non versionnées)
+    └── outputs/J2/
+        ├── tableau_comparatif.csv
+        └── segments.csv
 ```
 
 ## Données
@@ -34,10 +40,13 @@ Il faut copier ces deux dossiers dans `Jour1/data/processed/` :
 - `projet_B/amazon_reviews_30k.csv` : 30 000 avis (15 000 positifs / 15 000 négatifs), tirés du dataset Hugging Face [fancyzhx/amazon_polarity](https://huggingface.co/datasets/fancyzhx/amazon_polarity) (licence Apache 2.0)
 - `projet_C/daily_sales.csv` : CA journalier (dataset UCI Online Retail), utilisé pour les régressions de l'activité 1.5
 
+Pour le jour 2, seul `projet_B` est nécessaire, à copier aussi dans `Jour2/data/processed/`.
+
 ```bash
-mkdir -p Jour1/data/processed
+mkdir -p Jour1/data/processed Jour2/data/processed
 cp -r <chemin_du_kit>/3_PROJET_B_REVIEWS/data/processed/projet_B Jour1/data/processed/
 cp -r <chemin_du_kit>/3_PROJET_B_REVIEWS/data/processed/projet_C Jour1/data/processed/
+cp -r <chemin_du_kit>/3_PROJET_B_REVIEWS/data/processed/projet_B Jour2/data/processed/
 ```
 
 ## Installation
@@ -55,8 +64,8 @@ source .venv/bin/activate
 jupyter lab
 ```
 
-Ouvrir `Jour1/TP_J1_B.ipynb` puis `Kernel > Restart Kernel and Run All Cells` (environ 1 min).
-Les fichiers de `outputs/J1/` sont recréés à l'exécution.
+Ouvrir `Jour1/TP_J1_B.ipynb` ou `Jour2/TP_J2_B.ipynb` puis `Kernel > Restart Kernel and Run All Cells` (environ 1 min pour le J1, 2 min pour le J2).
+Les fichiers de `outputs/` sont recréés à l'exécution.
 
 ## Résultats principaux du jour 1
 
@@ -64,5 +73,13 @@ Les fichiers de `outputs/J1/` sont recréés à l'exécution.
 - Démonstration de fuite : 67 967 termes du vocabulaire n'existeraient que grâce à la validation et au test si on faisait le fit TF-IDF sur tout le corpus
 - Premier modèle (TF-IDF + régression logistique) sur la validation : **accuracy 0,888**, recall classe positive 0,892, contre 0,500 pour la référence naïve (Dummy)
 - Régression sur daily_sales : la régression multiple fait à peine mieux que le naïf `lag_7` (MAE 13 704 £ contre 13 892 £) ; un découpage aléatoire donne un score trompeur (R² 0,50)
+
+## Résultats principaux du jour 2
+
+- Comparaison sur la validation (même pipeline TF-IDF, test jamais utilisé) : SVM linéaire 0,898 (AUC 0,964), régression logistique 0,895 (AUC 0,963), Naive Bayes 0,879, Dummy 0,500
+- Courbe de complexité de la logistique : sous-apprentissage pour C ≤ 0,03, surapprentissage à partir de C ≈ 10, valeur retenue C = 4
+- Modèle retenu : **régression logistique** (presque aussi bonne que le SVM, mais donne des probabilités et des coefficients lisibles)
+- Segmentation K-Means (k = 6) en thèmes : Objets et appareils, Jeux et DVD, Livres, Musique (62 % de positifs), Produits (39 % de positifs), Films ; segments stables (ARI moyen 0,995)
+- Analyse des erreurs : 627 erreurs sur 6 000, et parmi les 15 plus confiantes, 8 viennent d'étiquettes discutables
 
 Python 3.12, scikit-learn 1.10, pandas 3.1, graine `SEED = 42`.
