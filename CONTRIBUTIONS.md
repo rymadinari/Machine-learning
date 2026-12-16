@@ -33,3 +33,20 @@ Groupe : **Ryma Dinari**, **Amani Layouni**, **Karam Dhifi**
 | C2.2 (bonus) | ComplementNB | Ryma Dinari |
 | A2.1 (avancé) | N-grammes de caractères | Karam Dhifi |
 | A2.2 (avancé) | Stabilité des segments (ARI) | Amani Layouni |
+
+
+## Jour 3 – Évaluer, optimiser et construire un réseau de neurones
+
+| Étapes | Contenu | Qui |
+|---|---|---|
+| 3.1.a à 3.1.c | Jeu de développement, validation croisée des 3 modèles, significativité des écarts | Ryma Dinari |
+| 3.2.a à 3.2.c | RandomizedSearchCV, probabilités hors-échantillon, courbes selon le seuil, règle métier | Ryma Dinari |
+| 3.3.a à 3.3.g | Évaluation finale sur le test : confusion et métriques à la main, ROC, phrases difficiles, bootstrap, courbe d'apprentissage, sauvegarde du modèle | Karam Dhifi |
+| 3.4.a à 3.4.e | MLP Keras : entrées, architecture et paramètres, EarlyStopping, courbes, évaluation | Amani Layouni |
+| 3.5.a à 3.5.c | Diagnostic du réseau (réseau surdimensionné, taille de batch) | Amani Layouni |
+| 3.6.a et 3.6.b | Tableau comparatif ML / DL, analyse des performances et des limites | les trois ensemble |
+| Questions de recul | Rédaction des 5 réponses | les trois ensemble |
+| C3.1 (bonus) | Les avis ambigus | Ryma Dinari |
+| C3.2 (bonus) | Descente de gradient à la main | Karam Dhifi |
+| A3.1 (avancé) | Perceptron en NumPy (ET / XOR) | Karam Dhifi |
+| A3.2 (avancé) | Modèle Keras de bout en bout (TextVectorization) | Amani Layouni |
