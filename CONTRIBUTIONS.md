@@ -50,3 +50,22 @@ Groupe : **Ryma Dinari**, **Amani Layouni**, **Karam Dhifi**
 | C3.2 (bonus) | Descente de gradient à la main | Karam Dhifi |
 | A3.1 (avancé) | Perceptron en NumPy (ET / XOR) | Karam Dhifi |
 | A3.2 (avancé) | Modèle Keras de bout en bout (TextVectorization) | Amani Layouni |
+
+
+## Jour 4 – Industrialiser : API, WebApp, tests et MLOps
+
+| Étapes | Contenu | Qui |
+|---|---|---|
+| 4.1.a à 4.1.f | `train_model.py` : découpage du J3, pipeline complet, sauvegarde et fiche `model.json` | Karam Dhifi |
+| 4.2.a à 4.2.c | Contrat Pydantic, `POST /predict`, avertissements métier | Ryma Dinari |
+| 4.3.a et 4.3.b | Gestion des erreurs (503, 500), recette dans `/docs` et captures | Ryma Dinari |
+| 4.4.a à 4.4.d | Interface Streamlit, gestion des erreurs, limites affichées | Amani Layouni |
+| 4.5.a à 4.5.f | Tests pytest de l'API et test de l'interface (AppTest) | Karam Dhifi |
+| 4.6.a | README et instructions de lancement | Amani Layouni |
+| 4.6.b et 4.6.c | Note méthodologique et réflexion MLOps | les trois ensemble |
+| Questions de recul | Réponses dans la note | les trois ensemble |
+| C4.1 et C4.3 (bonus) | `GET /model-info`, `POST /predict_batch` | Ryma Dinari |
+| C4.2 (bonus) | Journal des prédictions et PSI | Karam Dhifi |
+| A4.1 (avancé) | Docker compose | Amani Layouni |
+| A4.2 (avancé) | GitHub Actions | Karam Dhifi |
+| A4.3 (avancé) | Suivi des essais avec MLflow | Amani Layouni |
