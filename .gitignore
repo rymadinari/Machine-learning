@@ -6,3 +6,8 @@ __pycache__/
 
 # données (trop lourdes, voir le README pour les récupérer)
 data/
+
+# jour 4 : fichiers générés en local (journal des prédictions, MLflow)
+Jour4/app/logs/*.csv
+Jour4/app/mlflow.db
+Jour4/app/mlruns/
