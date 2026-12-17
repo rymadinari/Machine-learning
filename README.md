@@ -2,60 +2,59 @@
 
 TP Machine Learning – IPSSI, Mastère Développement, Data & IA (5e année)
 
-Groupe : Ryma Dinari, Amani Layouni, Karam Dhifi
+**Auteurs** : Ryma Dinari, Amani Layouni, Karam Dhifi (détail dans [CONTRIBUTIONS.md](CONTRIBUTIONS.md))
 
 ## Objectif
 
-Classer automatiquement des avis clients Amazon (en anglais) en **positif / négatif** pour aider le service client à repérer vite les avis négatifs et suivre la satisfaction.
+Classer automatiquement des avis clients Amazon (en anglais) en **positif / négatif**, pour aider le service client à repérer vite les avis négatifs et à suivre la satisfaction. Le projet va de l'exploration des données (J1) jusqu'à une API et une interface web utilisables (J4).
 
-⚠️ Limite importante : le modèle classe la **polarité** d'un avis, il ne détecte **pas** les faux avis.
+⚠️ **Limites** :
+- le modèle classe la **polarité** d'un avis, il ne détecte **pas** les faux avis ;
+- il ne fonctionne que sur des avis **en anglais** ;
+- il n'y a **pas de classe neutre** ;
+- il se trompe sur les négations (« not bad ») et le sarcasme.
 
 ## Structure du dépôt
 
 ```
 Machine-learning/
 ├── README.md
-├── CONTRIBUTIONS.md          qui a fait quoi
+├── CONTRIBUTIONS.md              qui a fait quoi, jour par jour
+├── note_methodologique.pdf       note de 6 pages (J4)
 ├── .gitignore
-└── Jour1/
-    ├── TP_J1_B.ipynb         cahier du jour 1 (exécuté)
-    ├── TP_PROJET_B_MACHINE_LEARNING.pdf
-    ├── data/processed/       données (non versionnées, voir plus bas)
-    └── outputs/J1/
-        ├── tableau_qualite.csv
-        └── dataset_clean.csv
-└── Jour2/
-    ├── TP_J2_B.ipynb         cahier du jour 2 (exécuté)
-    ├── data/processed/       mêmes données (non versionnées)
-    └── outputs/J2/
-        ├── tableau_comparatif.csv
-        └── segments.csv
-└── Jour3/
-    ├── TP_J3_B.ipynb         cahier du jour 3 (exécuté)
-    ├── data/processed/       mêmes données (non versionnées)
-    ├── models/
-    │   └── modele_optimise.joblib   modèle retenu (repris au jour 4)
-    └── outputs/J3/
-        └── comparaison_ml_dl.csv
+├── .github/workflows/tests.yml   lance pytest à chaque push (bonus A4.2)
+├── Jour1/
+│   ├── TP_J1_B.ipynb             exploration, préparation, premier modèle
+│   ├── TP_PROJET_B_MACHINE_LEARNING.pdf   sujet
+│   └── outputs/J1/               tableau_qualite.csv, dataset_clean.csv
+├── Jour2/
+│   ├── TP_J2_B.ipynb             comparaison des modèles, segmentation
+│   └── outputs/J2/               tableau_comparatif.csv, segments.csv
+├── Jour3/
+│   ├── TP_J3_B.ipynb             validation croisée, test, MLP
+│   ├── models/modele_optimise.joblib
+│   └── outputs/J3/               comparaison_ml_dl.csv
+└── Jour4/
+    ├── app/                      API FastAPI + WebApp Streamlit + tests (voir Jour4/app/README.md)
+    │   └── models/               model.joblib + model.json (fiche du modèle)
+    ├── preuves_J4/               sortie pytest, recette de l'API, PSI, docker, mlflow, captures
+    └── note_methodologique.md    source de la note
 ```
+
+Chaque dossier `JourX/` a aussi un `data/processed/`, qui n'est pas sur Git (voir plus bas).
 
 ## Données
 
-Le dossier `data/` n'est pas sur Git (trop volumineux). Il vient du kit donné par le formateur (`3_PROJET_B_REVIEWS/data/processed/`).
-Il faut copier ces deux dossiers dans `Jour1/data/processed/` :
+Le dossier `data/` n'est pas sur Git (trop volumineux). Il vient du kit donné par le formateur (`3_PROJET_B_REVIEWS/data/processed/`) :
 
-- `projet_B/amazon_reviews_30k.csv` : 30 000 avis (15 000 positifs / 15 000 négatifs), tirés du dataset Hugging Face [fancyzhx/amazon_polarity](https://huggingface.co/datasets/fancyzhx/amazon_polarity) (licence Apache 2.0)
-- `projet_C/daily_sales.csv` : CA journalier (dataset UCI Online Retail), utilisé pour les régressions de l'activité 1.5
-
-Pour le jour 2, seul `projet_B` est nécessaire, à copier aussi dans `Jour2/data/processed/`. Pour le jour 3, il faut les deux (`projet_C` sert au bonus C3.2) dans `Jour3/data/processed/`.
+- `projet_B/amazon_reviews_30k.csv` : 30 000 avis (15 000 positifs / 15 000 négatifs), tirés du dataset Hugging Face [fancyzhx/amazon_polarity](https://huggingface.co/datasets/fancyzhx/amazon_polarity) (licence Apache 2.0) ;
+- `projet_C/daily_sales.csv` : CA journalier (UCI Online Retail). Il ne sert qu'à la régression du J1 (activité 1.5) et au bonus C3.2.
 
 ```bash
-mkdir -p Jour1/data/processed Jour2/data/processed Jour3/data/processed
-cp -r <chemin_du_kit>/3_PROJET_B_REVIEWS/data/processed/projet_B Jour1/data/processed/
-cp -r <chemin_du_kit>/3_PROJET_B_REVIEWS/data/processed/projet_C Jour1/data/processed/
-cp -r <chemin_du_kit>/3_PROJET_B_REVIEWS/data/processed/projet_B Jour2/data/processed/
-cp -r <chemin_du_kit>/3_PROJET_B_REVIEWS/data/processed/projet_B Jour3/data/processed/
-cp -r <chemin_du_kit>/3_PROJET_B_REVIEWS/data/processed/projet_C Jour3/data/processed/
+KIT=<chemin_du_kit>/3_PROJET_B_REVIEWS/data/processed
+for j in Jour1 Jour2 Jour3 Jour4; do mkdir -p $j/data/processed && cp -r $KIT/projet_B $j/data/processed/; done
+cp -r $KIT/projet_C Jour1/data/processed/
+cp -r $KIT/projet_C Jour3/data/processed/
 ```
 
 ## Installation
@@ -63,19 +62,57 @@ cp -r <chemin_du_kit>/3_PROJET_B_REVIEWS/data/processed/projet_C Jour3/data/proc
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate          # Windows : .venv\Scripts\Activate.ps1
-pip install numpy pandas scipy matplotlib seaborn scikit-learn jupyterlab ipykernel
-pip install tensorflow joblib      # pour le jour 3 (réseau de neurones), environ 500 Mo
+pip install numpy pandas scipy matplotlib seaborn scikit-learn jupyterlab ipykernel   # cahiers J1 à J3
+pip install tensorflow joblib                                                        # J3 (réseau de neurones)
+pip install -r Jour4/app/requirements.txt                                            # J4 (API, WebApp, tests)
 ```
 
-## Lancer le cahier
+## Lancer les cahiers (J1 à J3)
 
 ```bash
 source .venv/bin/activate
 jupyter lab
 ```
 
-Ouvrir le cahier du jour (`Jour1/TP_J1_B.ipynb`, `Jour2/TP_J2_B.ipynb` ou `Jour3/TP_J3_B.ipynb`) puis `Kernel > Restart Kernel and Run All Cells` (environ 1 min pour le J1, 2 min pour le J2, 3 min pour le J3).
-Les fichiers de `outputs/` sont recréés à l'exécution.
+Ouvrir le cahier du jour (`Jour1/TP_J1_B.ipynb`, `Jour2/TP_J2_B.ipynb` ou `Jour3/TP_J3_B.ipynb`), puis faire `Kernel > Restart Kernel and Run All Cells`. Ça prend environ 1 min pour le J1, 2 min pour le J2 et 3 min pour le J3. Les fichiers de `outputs/` sont recréés à l'exécution.
+
+## Lancer l'application (J4), dans l'ordre
+
+Toutes les commandes se lancent depuis `Jour4/app/`, avec le venv activé.
+
+```bash
+cd Jour4/app
+python train_model.py                  # 1. entraîne le modèle -> models/model.joblib + model.json (~10 s)
+uvicorn api.main:app --reload          # 2. API (terminal 1) : doc interactive sur http://127.0.0.1:8000/docs
+streamlit run webapp/app.py            # 3. WebApp (terminal 2) : http://localhost:8501
+pytest -q                              # 4. tests (l'API n'a pas besoin d'être lancée)
+```
+
+Exemple de requête, avec la réponse réelle de notre API :
+
+```bash
+curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -d '{"text": "Great product"}'
+```
+```json
+{"sentiment":"positive","positive_probability":1.0,"model_version":"1.0.0","warnings":["prédiction peu fiable : texte de moins de 4 mots"]}
+```
+
+Les autres routes :
+- `GET /health` : état du service ;
+- `GET /model-info` : fiche du modèle ;
+- `POST /predict_batch` : plusieurs avis d'un coup.
+
+Avec Docker (bonus) : `cd Jour4/app && docker compose up --build`, puis `docker compose down --rmi local` pour tout arrêter et nettoyer.
+
+## Performances du modèle en production
+
+Modèle : TF-IDF (unigrammes + bigrammes, min_df = 3) + régression logistique (C = 8), avec un seuil à 0,5. Il est entraîné sur 24 000 avis et évalué **une seule fois** sur 6 000 avis de test.
+
+| Accuracy | Precision | Recall | F1 | ROC AUC |
+|---|---|---|---|---|
+| 0,9028 | 0,9073 | 0,8973 | 0,9023 | 0,9653 |
+
+L'intervalle de confiance à 95 % (bootstrap) de l'accuracy est [0,895 ; 0,910]. Tests : **13 passed** (`Jour4/preuves_J4/pytest.txt`).
 
 ## Résultats principaux du jour 1
 
@@ -100,4 +137,19 @@ Les fichiers de `outputs/` sont recréés à l'exécution.
 - MLP Keras 5000-64-1 (320 129 paramètres, EarlyStopping) : 0,887 sur la validation, moins bien que la logistique (0,898) ; on garde la logistique
 - Limites : négations (« not bad at all » → 0,04), sarcasme, avis neutres forcés dans une classe
 
-Python 3.12, scikit-learn 1.10, TensorFlow 2.22 / Keras 3.16, pandas 3.1, graine `SEED = 42`.
+## Résultats principaux du jour 4
+
+- Script d'entraînement reproductible : on retrouve exactement les métriques du J3. Le pipeline complet (nettoyage + TF-IDF + modèle) est sauvegardé avec sa fiche `model.json`.
+- API FastAPI :
+  - contrat Pydantic : erreur 422 si le texte fait moins de 3 ou plus de 5 000 caractères, s'il est vide, s'il manque un champ ou s'il y a un champ en trop ;
+  - 503 si le modèle est absent, 500 générique en cas d'erreur interne ;
+  - avertissements « texte court » et « avis ambigu ».
+- WebApp Streamlit qui appelle l'API, avec un message clair si l'API est arrêtée et les limites affichées en permanence.
+- Bonus :
+  - `/model-info`, `/predict_batch` et un journal des prédictions ;
+  - PSI sur le nombre de mots : 0,049 avec de vrais avis (stable), 8,5 avec des titres seuls (dérive détectée) ;
+  - Docker ;
+  - GitHub Actions ;
+  - MLflow (8 essais, le meilleur est C = 8, min_df = 3).
+
+Python 3.12, scikit-learn 1.10, TensorFlow 2.22 / Keras 3.16, FastAPI 0.168, Streamlit 1.68, graine `SEED = 42`.
