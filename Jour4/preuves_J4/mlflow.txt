@@ -1,0 +1,9 @@
+C=2   min_df=2  accuracy CV = 0.8921 ± 0.0033
+C=2   min_df=3  accuracy CV = 0.8938 ± 0.0029
+C=4   min_df=2  accuracy CV = 0.8952 ± 0.0023
+C=4   min_df=3  accuracy CV = 0.8960 ± 0.0026
+C=8   min_df=2  accuracy CV = 0.8967 ± 0.0032
+C=8   min_df=3  accuracy CV = 0.8974 ± 0.0037
+C=16  min_df=2  accuracy CV = 0.8973 ± 0.0030
+C=16  min_df=3  accuracy CV = 0.8974 ± 0.0020
+meilleur essai : logreg_C8_mindf3 -> 0.8974

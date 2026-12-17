@@ -1,0 +1,13 @@
+# Dépendances de l'application (mêmes versions que le .venv où le modèle a été entraîné :
+# scikit-learn doit être le même à l'entraînement et dans l'API, sinon le .joblib peut ne pas se recharger)
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+joblib==1.6.0
+fastapi==0.168.1
+uvicorn[standard]==0.58.0
+pydantic==2.14.4
+streamlit==1.68.0
+requests==2.34.2
+httpx==0.29.0
+pytest==9.2.0

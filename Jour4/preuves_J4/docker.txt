@@ -1,0 +1,14 @@
+$ docker compose up --build -d
+NAME           STATUS                    PORTS
+app-api-1      Up 20 seconds (healthy)   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp, 8501/tcp
+app-webapp-1   Up 10 seconds             8000/tcp, 0.0.0.0:8501->8501/tcp, [::]:8501->8501/tcp
+
+$ curl http://localhost:8000/health
+{"status":"ok","model_loaded":true,"model_version":"1.0.0"}
+
+$ curl -X POST http://localhost:8000/predict -d {"text": "Do not buy this, it stopped working after a week."}
+{"sentiment":"negative","positive_probability":0.0007,"model_version":"1.0.0","warnings":[]}
+
+$ curl -I http://localhost:8501   (webapp)
+HTTP 200
+$ docker compose down --rmi local  -> conteneurs et images supprimés

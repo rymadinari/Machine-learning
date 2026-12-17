@@ -1,0 +1,31 @@
+{
+  "model_name": "sentiment-avis-tfidf-logreg",
+  "model_version": "1.0.0",
+  "created_at_utc": "2026-12-17T14:34:21+00:00",
+  "python_version": "3.12.3",
+  "sklearn_version": "1.10.0",
+  "random_state": 42,
+  "training_data": "data/processed/projet_B/amazon_reviews_30k.csv",
+  "training_data_sha256": "c12900144f7628475e47064e9885e3fbcbe2c81545d1129ebf4e0c646b2208a6",
+  "n_dev": 24000,
+  "n_test": 6000,
+  "features": [
+    "text (titre + '. ' + contenu, texte brut en anglais)"
+  ],
+  "pipeline": "TfidfVectorizer(preprocessor=nettoyer, ngram_range=(1, 2), min_df=3, sublinear_tf=True) + LogisticRegression(C=8)",
+  "target": "label : 0 = négatif (1-2 étoiles), 1 = positif (4-5 étoiles)",
+  "decision_threshold": 0.5,
+  "test_metrics": {
+    "accuracy": 0.9028,
+    "precision": 0.9073,
+    "recall": 0.8973,
+    "f1": 0.9023,
+    "roc_auc": 0.9653
+  },
+  "limits": [
+    "classe la polarité d'un avis, ne détecte pas les faux avis",
+    "avis en anglais uniquement",
+    "pas de classe neutre : un avis neutre est forcé en positif ou négatif",
+    "se trompe sur les négations (not bad) et le sarcasme"
+  ]
+}

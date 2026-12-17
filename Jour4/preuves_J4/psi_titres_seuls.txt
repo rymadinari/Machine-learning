@@ -1,0 +1,13 @@
+référence : 24000 avis d'entraînement | requêtes : 300 (predictions_titres_seuls.csv)
+   classe  p_entrainement  q_requetes  contribution
+-inf - 28           0.090       1.000         2.192
+  28 - 38           0.108       0.000         0.753
+  38 - 48           0.101       0.000         0.702
+  48 - 58           0.095       0.000         0.649
+  58 - 70           0.099       0.000         0.683
+  70 - 83           0.100       0.000         0.689
+  83 - 99           0.103       0.000         0.716
+ 99 - 118           0.101       0.000         0.697
+118 - 144           0.102       0.000         0.705
+144 - inf           0.101       0.000         0.696
+PSI (nombre de mots) = 8.483 -> DÉRIVE

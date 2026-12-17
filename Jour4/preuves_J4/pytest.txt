@@ -1,0 +1,19 @@
+$ pytest -q
+.............                                                            [100%]
+13 passed in 2.25s
+
+$ pytest -v   (détail des tests)
+tests/test_api.py::test_health PASSED                                    [  7%]
+tests/test_api.py::test_prediction_valide PASSED                         [ 15%]
+tests/test_api.py::test_hors_bornes[ok] PASSED                           [ 23%]
+tests/test_api.py::test_hors_bornes[texte1] PASSED                       [ 30%]
+tests/test_api.py::test_hors_bornes[      ] PASSED                       [ 38%]
+tests/test_api.py::test_champ_manquant PASSED                            [ 46%]
+tests/test_api.py::test_champ_en_trop PASSED                             [ 53%]
+tests/test_api.py::test_coherence[Absolutely love it, best purchase I have made this year. Highly recommend!-positive] PASSED [ 61%]
+tests/test_api.py::test_coherence[Terrible quality, it broke after two days. Waste of money, do not buy.-negative] PASSED [ 69%]
+tests/test_api.py::test_avertissement_un_mot PASSED                      [ 76%]
+tests/test_api.py::test_model_info PASSED                                [ 84%]
+tests/test_api.py::test_predict_batch PASSED                             [ 92%]
+tests/test_webapp.py::test_webapp_api_arretee PASSED                     [100%]
+============================== 13 passed in 2.17s ==============================

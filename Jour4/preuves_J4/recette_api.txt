@@ -1,0 +1,27 @@
+Recette de l'API (4.3.b) - réponses réelles de l'API lancée avec : uvicorn api.main:app
+Mêmes 4 cas que dans /docs (Try it out).
+
+== Cas 1 - requête valide (l'exemple du schéma)
+POST /predict  {"text": "Great product, works exactly as described. Fast delivery."}
+{"sentiment":"positive","positive_probability":0.9991,"model_version":"1.0.0","warnings":[]}
+-> HTTP 200
+
+== Cas 2 - valeur hors bornes (texte de 2 caractères)
+POST /predict  {"text": "ok"}
+{"detail":[{"type":"string_too_short","loc":["body","text"],"msg":"String should have at least 3 characters","input":"ok","ctx":{"min_length":3}}]}
+-> HTTP 422
+
+== Cas 3 - champ manquant (corps vide)
+POST /predict  {}
+{"detail":[{"type":"missing","loc":["body","text"],"msg":"Field required","input":{}}]}
+-> HTTP 422
+
+== Cas 4 - champ en trop (label)
+POST /predict  {"text": "Great product", "label": 1}
+{"detail":[{"type":"extra_forbidden","loc":["body","label"],"msg":"Extra inputs are not permitted","input":1}]}
+-> HTTP 422
+
+== Exemple du README
+curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -d '{"text": "Great product"}'
+{"sentiment":"positive","positive_probability":1.0,"model_version":"1.0.0","warnings":["prédiction peu fiable : texte de moins de 4 mots"]}
+-> HTTP 200
