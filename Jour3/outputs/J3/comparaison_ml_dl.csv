@@ -1,0 +1,4 @@
+modèle,accuracy,precision,recall,f1,roc_auc,temps_fit_s
+Logistique optimisée,0.898,0.891,0.907,0.899,0.963,3.807
+MLP (5000-64-1),0.887,0.89,0.884,0.887,0.957,5.946
+Naive Bayes,0.879,0.884,0.873,0.878,0.95,2.004
